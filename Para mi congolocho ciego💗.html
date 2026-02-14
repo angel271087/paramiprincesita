@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>💗 Quería preguntarte algo 🧸</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: Arial, sans-serif;
+    text-align: center;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 400px;
+    position: relative;
+    z-index: 2;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+#si {
+    background-color: #ff4b6e;
+    color: white;
+}
+
+#no {
+    background-color: #999;
+    color: white;
+}
+
+img {
+    width: 180px;
+    margin: 15px 0;
+}
+
+.celebracion {
+    animation: zoom 0.8s ease forwards;
+    color: #ff2e63;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+@keyframes zoom {
+    0% { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1.2); opacity: 1; }
+}
+
+.corazon {
+    position: absolute;
+    font-size: 20px;
+    animation: flotar 4s linear infinite;
+}
+
+@keyframes flotar {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-600px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💗 Quería preguntarte algo 🧸</h2>
+
+    <!-- 🎀 GIF DE LA PREGUNTA (CAMBIA ESTE) -->
+    <img id="gif-principal" src="https://tenor.com/es/view/cute-blinking-blinking-eyes-eyes-blinking-cute-face-gif-17335643218552398559.gif">
+
+    <p id="mensaje">
+        Desde que llegaste, todo es más bonito mi princesita<br><br>
+        ¿Quieres ser mi cita este San Valentín? 💗
+    </p>
+
+    <div id="botones">
+        <button id="si" onclick="aceptar()">💖 Sí 💖</button>
+        <button id="no" onclick="rechazar()">😢 No</button>
+    </div>
+
+    <div id="gif-container"></div>
+</div>
+
+<script>
+
+let contador = 0;
+
+const mensajesNo = [
+    "¿En serio no? 🥺",
+    "Piénsalo otra vez 😭",
+    "Prometo llevarte flores 🌹",
+    "Última oportunidad... 💔"
+];
+
+// 🔥 CAMBIA ESTOS POR TUS GIFS DE DRAMA
+const gifsNo = [
+    "https://tenor.com/es/view/sad-gif-9149140573733274617.gif",
+    "https://tenor.com/es/view/mochi-cat-mad-cat-gif-6863508795984743819.gif",
+    "https://tenor.com/es/view/sad-sigh-monkey-gif-2049020038486032791.gif",
+    "https://tenor.com/es/view/nub-cat-nub-silly-cat-depression-depressed-gif-5883714320658611738.gif"
+];
+
+function aceptar() {
+    document.getElementById("mensaje").innerHTML =
+        "<div class='celebracion'>¡TIII tamuu mi cucarroncito💗🧸</div>";
+
+    document.getElementById("botones").style.display = "none";
+
+    // Cambiar GIF principal por celebración
+    document.getElementById("gif-principal").src = "https://tenor.com/es/view/cannon-mochi-cat-celebration-gif-5927365285522506544.gif";
+
+    // corazones flotando
+    for (let i = 0; i < 30; i++) {
+        let corazon = document.createElement("div");
+        corazon.className = "corazon";
+        corazon.innerHTML = "💖";
+        corazon.style.left = Math.random() * 100 + "vw";
+        corazon.style.top = Math.random() * 100 + "vh";
+        corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(corazon);
+    }
+}
+
+function rechazar() {
+    if (contador < mensajesNo.length) {
+
+        document.getElementById("mensaje").innerHTML =
+            mensajesNo[contador];
+
+        document.getElementById("gif-principal").src =
+            gifsNo[contador];
+
+        contador++;
+
+    } else {
+        document.getElementById("mensaje").innerHTML =
+            "💔 Todio  🥺";
+
+        document.getElementById("botones").style.display = "none";
+        document.getElementById("gif-principal").src =
+            "https://tenor.com/es/view/sad-gif-17859887068440934233.gif";
+    }
+}
+
+</script>
+
+</body>
+</html>
